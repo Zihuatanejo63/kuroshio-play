@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="data:,"><title>KUROSHIO · A Virtual Aquarium</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="sea"></canvas>
+<main>
+<header>
+<svg width="42" height="38" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 19Q9 9 21 11T41 8Q39 14 32 17Q38 20 42 27Q35 23 31 25T20 31Q24 26 21 24T3 19ZM9 19Q18 15 26 18M29 12L22 5 23 11"/><circle cx="12" cy="16" r="1" fill="white"/><path d="M15 14l.1 0M18 13.5h.1M21 14h.1M24 15h.1M27 15h.1"/></svg>
+<div><strong>KUROSHIO</strong><small>A Virtual Aquarium</small></div>
+</header>
+<nav>
+<button id="photo" title="Photo mode · P" aria-label="Toggle photo mode" aria-controls="photoUI" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7H7L9 4H15L17 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18V9Q2 7 4 7Z"/><circle cx="12" cy="13" r="4"/><path d="M18 10H19"/></svg></button>
+<button id="sound" aria-label="Toggle sound" title="Sound · M"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="wave" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path id="mute" d="M16 10L21 15M16 15L21 10"/></svg></button>
+<button id="levels" aria-label="Sound and scene settings" aria-controls="mix" aria-expanded="false" title="Sound and scene settings"><svg viewBox="0 0 24 24"><path d="M4 7H7M11 7H20M4 17H13M17 17H20"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
+<button id="map" aria-label="Visitor guide"><svg viewBox="0 0 24 24"><path d="M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21ZM9 3V18M15 6V21"/></svg>Guide</button>
+</nav>
+<div id="mix" role="group" aria-label="Sound and scene settings" hidden>
+<div><strong>Sound & scene</strong><button id="mixClose" aria-label="Close sound settings">×</button></div>
+<div class="soundRow"><button id="roomMute" aria-pressed="false">Ambience</button><button id="musicMute" aria-pressed="false">Music</button></div>
+<label>Room<input type="range" name="room" aria-label="Room" min="0" max="100"><output></output></label>
+<label>Steps & doors<input type="range" name="actions" aria-label="Steps & doors" min="0" max="100"><output></output></label>
+<label>Score<input type="range" name="music" aria-label="Score" min="0" max="100"><output></output></label>
+<label class="choice">Track<select id="score" aria-label="Track"><option value="bluehour">Blue Hour</option><option value="tide">Tide</option></select></label>
+<div class="optionRow"><label for="rain">Passing rain<small>Gate and terrace</small></label><input id="rain" type="checkbox" role="switch" aria-label="Passing rain"></div>
+<div class="optionRow"><label for="people">Visitors<small id="peopleState">Table four</small></label><input id="people" type="checkbox" role="switch" aria-label="Visitors" checked></div>
+</div>
+<div id="photoUI" role="group" aria-label="Photo mode" hidden>
+ <div id="exposureBar"></div>
+ <div id="shutterBar">
+  <button id="autoFocus" title="Focus on the centre · F"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/><circle cx="12" cy="12" r="2.6"/></svg>Focus <kbd>F</kbd></button>
+  <button id="restoreLens" title="Restore lens settings">Reset</button>
+  <button id="expose" aria-label="Save full-resolution photo" title="Save PNG · Space"><span></span></button>
+  <button id="photoHide" title="Toggle controls · H">Hide <kbd>H</kbd></button>
+  <label id="photoInfo">Space to save · P to exit</label>
+ </div>
+ <span id="photoMessage" role="status"></span>
+</div>
+<section><div id="level">4F</div><div><b id="location">Uminchu Gate</b><small id="english">OPEN AIR</small></div></section>
+<div id="subtitle" hidden></div><span id="focus"></span>
+<footer><kbd>W A S D</kbd> Move   Drag to look   Click to lock   <kbd>E</kbd> Use   <kbd>Z</kbd> Zoom   <kbd>P</kbd> Photo   <kbd>Tab</kbd> Guide</footer>
+<button id="lift" aria-live="polite">E  Take lift</button><div id="stick"><i></i></div>
+</main>
+<aside hidden><article><div><label>FLOOR GUIDE</label><button id="close" aria-label="Close">×</button></div>
+<h2>Explore the aquarium</h2>
+<div id="pages" role="group" aria-label="Guide sections"><button id="floorView" aria-pressed="true">Floors</button><button id="fishView" aria-pressed="false">Viewpoints</button></div>
+<div id="levelPage"><p>Walk freely or choose a room. Press E near a seat or lift.</p><div id="dest"></div></div>
+<div id="fishPage" hidden><p>Choose a viewpoint or step onto an escalator. Press E near seats and lifts.</p><div id="observations"></div></div>
+<p>Shift Walk faster   Esc Release pointer   H Hide UI<br>P Camera   F Focus   Space Save photo<br>N Visitors   M Sound   J Exhibit captions</p></article></aside>
+<div id="loading"><div><strong>KUROSHIO</strong><small>A Virtual Aquarium</small><progress max="100" value="1"></progress><div id="progress">Opening the aquarium</div></div></div>
+<script type="module" src="main.js"></script></body></html>
